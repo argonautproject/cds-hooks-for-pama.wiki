@@ -1,5 +1,3 @@
-Welcome to the cds-hooks-for-pama wiki!
-
 **Background**
 
 To incentivize appropriate use of advanced medical diagnostic imaging services (e.g. computed tomography (CT) positron emission tomography (PET), etc.), Medicare put rules in place to require that providers consult with [Appropriate Use Criteria](https://www.cms.gov/medicare/quality-initiatives-patient-assessment-instruments/appropriate-use-criteria-program/index.html) (AUC) when ordering certain imaging procedures. The initial Education and Operations Testing Period for this CMS program is scheduled to begin January 1, 2020, with additional requirements in 2021. This implementation guide describes the use of [CDS Hooks](https://cds-hooks.org/#overview) to evaluate appropriate use criteria. It is designed to help EHR developers and Qualified Clinical decision support mechanism (qCDSM) developers to implement support for AUCs with a consistent, repeatable pattern.
@@ -35,7 +33,7 @@ The CDS service response **SHALL** include:
 - Argonaut PAMA extensions within each card to communicate:
   - aucApplied – identifier for the AUC considered in this card
   - appropriatenessRating score
-    - code (CodeableConcept: 'Usually Appropriate'; 'May Be Appropriate'; 'Usually Not Appropriate'; may include concept of 'No Score Available'?)
+>    - code (CodeableConcept: 'Usually Appropriate'; 'May Be Appropriate'; 'Usually Not Appropriate'; may include concept > of 'No Score Available'?)
     - description (required when code = 'No Score Available'?)
 
 The CDS service response **MAY** provide:
