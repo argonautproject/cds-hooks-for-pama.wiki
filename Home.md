@@ -58,8 +58,8 @@ A CDS client, or EHR, **SHALL** support:
 - TODO once SMART Web Messaging specification is stable
   - Display an _app link card_ to launch a SMART App with SMART Web Messaging support, allowing the CDS service to collect additional information through interacting with the clinician, and allowing the CDS service to pass back a fully-scored order to the EHR when the interaction is complete.
 
-End to end 
-## example CDS Scenario: (working on it!)
+
+## End to end example CDS Scenario: (working on it!)
 
 
 
