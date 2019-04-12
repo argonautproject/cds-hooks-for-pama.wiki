@@ -24,17 +24,20 @@ In support of the PAMA requirements, the [order-select](https://cds-hooks.org/ho
 
 The guidance below is a starting point prior to deployment of SMART Web Messaging.
 
-The CDS service response **SHALL** include:
+Argonaut PAMA extensions at the top level of the response to communicate:
 
-- Argonaut PAMA extensions _at the top level of the response_ to communicate:
-  - cdsSessionId – correlation handle that can be used for audit logging
-  - qcdsmConsulted – canonical URL representing the Qualified CDS Mechanism that was consulted
-  - aucNotApplicable – list of identifiers conveying which AUCs were considered but deemed not to apply to this patient or scenario.  For example, a qCDSM that implements the criteria from the American College of Radiology might return {"system": "https://acsearch.acr.org", "value": "1.0.0"} to indicate that these AUCs did not apply for the patient&#39;s diagnosis.
-- Argonaut PAMA extensions within each card to communicate:
-  - aucApplied – identifier for the AUC considered in this card
-  - appropriatenessRating score
->    - code (CodeableConcept: 'Usually Appropriate'; 'May Be Appropriate'; 'Usually Not Appropriate'; may include concept > of 'No Score Available'?)
-    - description (required when code = 'No Score Available'?)
+| Field | Optionality | Type | Description |
+| --- | ---- |  ---- |  ---- | 
+| `cdsSessionId` | REQUIRED |  *string* | correlation handle that can be used for audit logging |
+| `qcdsmConsulted` | REQUIRED | *string* |  canonical `url` representing the Qualified CDS Mechanism that was consulted |
+| `aucNotApplicable` | REQUIRED | *string* |  list of identifiers conveying which AUCs were considered but deemed not to apply to this patient or scenario. For example, a qCDSM that implements the criteria from the American College of Radiology might return {"system": "https://acsearch.acr.org", "value": "1.0.0"} to indicate that these AUCs did not apply for the patient's diagnosis. |
+
+Argonaut PAMA extensions within each **card** to communicate:
+
+| Field | Optionality | Type | Description |
+| ----- | -------- | ---- | ---- |
+`aucApplied` | REQUIRED |  *string* | identifier for the AUC considered in this card
+`appropriatenessRatingscore` | REQUIRED | *string* | 'Usually Appropriate'; 'May Be Appropriate'; 'Usually Not Appropriate'; may include concept of 'No Score Available'?)
 
 The CDS service response **MAY** provide:
 
