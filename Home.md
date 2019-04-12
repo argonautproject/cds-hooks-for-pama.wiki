@@ -28,16 +28,16 @@ Argonaut PAMA extensions at the top level of the response to communicate:
 
 | Field | Optionality | Type | Description |
 | --- | ---- |  ---- |  ---- | 
-| `cdsSessionId` | REQUIRED |  *string* | correlation handle that can be used for audit logging |
-| `qcdsmConsulted` | REQUIRED | *string* |  canonical `url` representing the Qualified CDS Mechanism that was consulted |
-| `aucNotApplicable` | REQUIRED | *string* |  list of identifiers conveying which AUCs were considered but deemed not to apply to this patient or scenario. For example, a qCDSM that implements the criteria from the American College of Radiology might return {"system": "https://acsearch.acr.org", "value": "1.0.0"} to indicate that these AUCs did not apply for the patient's diagnosis. |
+| `cdsSessionId` | REQUIRED |  *identifier* | correlation handle that can be used for audit logging |
+| `qcdsmConsulted` | REQUIRED | *url* |  canonical `url` representing the Qualified CDS Mechanism that was consulted |
+| `aucNotApplicable` | REQUIRED | *CodeableConcept* |  list of identifiers conveying which AUCs were considered but deemed not to apply to this patient or scenario. For example, a qCDSM that implements the criteria from the American College of Radiology might return {"system": "https://acsearch.acr.org", "value": "1.0.0"} to indicate that these AUCs did not apply for the patient's diagnosis. |
 
 Argonaut PAMA extensions within each **card** to communicate:
 
 | Field | Optionality | Type | Description |
 | ----- | -------- | ---- | ---- |
-`aucApplied` | REQUIRED |  *string* | identifier for the AUC considered in this card
-`appropriatenessRatingscore` | REQUIRED | *string* | 'Usually Appropriate'; 'May Be Appropriate'; 'Usually Not Appropriate'; may include concept of 'No Score Available'?)
+`aucApplied` | REQUIRED |  *identifier* | identifier for the AUC considered in this card
+`appropriatenessRatingscore` | REQUIRED | *CodeableConcept* | 'Usually Appropriate'; 'May Be Appropriate'; 'Usually Not Appropriate'; may include concept of 'No Score Available'?)
 
 The CDS service response **MAY** provide:
 
