@@ -68,38 +68,48 @@ A CDS client, or EHR, **SHALL** support:
 Example request:
 
     {
-       "hookInstance": "d1577c69-dfbe-44ad-ba6d-3e05e953b2ea",
-       "fhirServer": "http://hooks.smarthealthit.org:9080",
-        "...": "<snipped for brevity>"
-        "context": {
-        "userId": "Practitioner/123",
-        "patientId": "MRI-59879846",
-        "encounterId": "89284",
-        "selections": ["ServiceRequest/example-MRI-59879846"],
-        "draftOrders": {
-            "resourceType": "Bundle",
-            "entry": [
-                {
-                    "resource": {
-                        "resourceType": "ServiceRequest",
-                        "id": "Example-MRI-Request",
-                        "status": "draft",
-                        "intent": "plan",
-                        "code": {
-                            "coding": [
-                                {
-                                    "system": "http://loinc.org",
-                                    "code": "36800-1"
+      "hookInstance": "d1577c69-dfbe-44ad-ba6d-3e05e953b2ea",
+      "fhirServer": "http://hooks.smarthealthit.org:9080",
+      "context": {
+          "userId": "Practitioner/123",
+          "patientId": "MRI-59879846",
+          "encounterId": "89284",
+          "selections": ["ServiceRequest/example-MRI-59879846"],
+          "draftOrders": {
+              "resourceType": "Bundle",
+              "entry": [
+                  {
+                      "resource": {
+                          "resourceType": "ServiceRequest",
+                          "id": "Example-MRI-Request",
+                          "status": "draft",
+                          "intent": "plan",
+                          "code": {
+                              "coding": [
+                                  {
+                                      "system": "http://loinc.org",
+                                      "code": "36801-9"
+                                  }
+                              ],  
+                              "text": "MRA Knee Vessels Right"
+                          },
+                          "subject": {"reference": "Patient/MRI-59879846"},
+                          "reasonCode": [
+                              {
+                                  "coding": [
+                                      {
+                                          "system": "http://hl7.org/fhir/sid/icd-10",
+                                          "code": "S83.511",
+                                          "display": "Sprain of anterior cruciate ligament of right knee"
+                                      }
+                                    ]
                                 }
-                            ],
-                            "text": "MRA Knee Vessels Left"
-                        },
-                        "subject": {"reference": "Patient/MRI-59879846"}
+                            ]
+                        }
                     }
-                }
-            ]
+                ]
+            }
         }
-      }
     } Need to add Prefetch!
 
 
