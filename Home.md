@@ -62,7 +62,45 @@ A CDS client, or EHR, **SHALL** support:
   - Display an _app link card_ to launch a SMART App with SMART Web Messaging support, allowing the CDS service to collect additional information through interacting with the clinician, and allowing the CDS service to pass back a fully-scored order to the EHR when the interaction is complete.
 
 
+
 ## End to end example CDS Scenario: (working on it!)
+### CDS Client
+Example request:
+
+    {
+       "hookInstance": "d1577c69-dfbe-44ad-ba6d-3e05e953b2ea",
+       "fhirServer": "http://hooks.smarthealthit.org:9080",
+        "...": "<snipped for brevity>"
+        "context": {
+        "userId": "Practitioner/123",
+        "patientId": "MRI-59879846",
+        "encounterId": "89284",
+        "selections": ["ServiceRequest/example-MRI-59879846"],
+        "draftOrders": {
+            "resourceType": "Bundle",
+            "entry": [
+                {
+                    "resource": {
+                        "resourceType": "ServiceRequest",
+                        "id": "Example-MRI-Request",
+                        "status": "draft",
+                        "intent": "plan",
+                        "code": {
+                            "coding": [
+                                {
+                                    "system": "http://loinc.org",
+                                    "code": "36800-1"
+                                }
+                            ],
+                            "text": "MRA Knee Vessels Left"
+                        },
+                        "subject": {"reference": "Patient/MRI-59879846"}
+                    }
+                }
+            ]
+        }
+      }
+    } Need to add Prefetch!
 
 
 
