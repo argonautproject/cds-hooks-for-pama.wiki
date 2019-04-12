@@ -37,7 +37,8 @@ Argonaut PAMA extensions within each **card** to communicate:
 | Field | Optionality | Type | Description |
 | ----- | -------- | ---- | ---- |
 `aucApplied` | REQUIRED |  *identifier* | identifier for the AUC considered in this card
-`appropriatenessRatingscore` | REQUIRED | *CodeableConcept* | 'Usually Appropriate'; 'May Be Appropriate'; 'Usually Not Appropriate'; may include concept of 'No Score Available'?)
+`appropriatenessRatingscore` | REQUIRED | *CodeableConcept* | 'Usually Appropriate'; 'May Be Appropriate'; 'Usually Not Appropriate'; may include concept of 'No Score Available'?
+`description` | REQUIRED | *string* | Required if appropriatenessRatingscore = 'No Score Available'?) 
 
 The CDS service response **MAY** provide:
 
